@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MVRSharp</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Types, enums, navigation and reference members are documented; self-explanatory members (names, constructors,
+         operators, ToString) intentionally are not, so the missing-comment warning is off. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>MVRSharp</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>DMXControl Projects e.V.</Authors>
+    <Copyright>Copyright (c) 2026 DMXControl Projects e.V.</Copyright>
+    <Description>Read, write, create and validate MVR files (My Virtual Rig, MVR 1.6) in .NET. Typed scene model with resolved references, .mvr archive handling and access to the embedded GDTF fixture types through GDTFSharp.</Description>
+    <PackageTags>mvr;gdtf;dmx;lighting;scene;my-virtual-rig;entertainment</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/DMXControl/MVRSharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/DMXControl/MVRSharp.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GDTFSharp" Version="0.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MVRSharp.Tests" />
+  </ItemGroup>
+
+</Project>
