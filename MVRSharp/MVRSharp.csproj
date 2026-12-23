@@ -35,8 +35,18 @@
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="GDTFSharp" Version="0.1.0" />
+  <PropertyGroup>
+    <!-- Local development: if the GDTFSharp repository is checked out next to this one, build against it directly. -->
+    <GDTFSharpProject>$(MSBuildThisFileDirectory)..\..\GDTFSharp\GDTFSharp\GDTFSharp.csproj</GDTFSharpProject>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(GDTFSharpProject)')">
+    <ProjectReference Include="$(GDTFSharpProject)" />
+  </ItemGroup>
+
+  <!-- Otherwise (e.g. GitHub Actions, which only checks out this repository) use the published package. -->
+  <ItemGroup Condition="!Exists('$(GDTFSharpProject)')">
+    <PackageReference Include="GDTFSharp" Version="0.1.1" />
   </ItemGroup>
 
   <ItemGroup>
