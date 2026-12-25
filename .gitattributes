@@ -1,0 +1,14 @@
+# Text files are stored with LF in the repository
+* text=auto
+
+# Visual Studio expects CRLF in solution files
+*.sln text eol=crlf
+
+# Shell scripts only run with LF
+*.sh text eol=lf
+
+*.png binary
+*.ico binary
+*.bin binary
+*.pcap binary
+*.pcapng binary
