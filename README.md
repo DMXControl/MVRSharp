@@ -1,5 +1,7 @@
 # MVRSharp
 
+[![Coverage](https://codecov.io/gh/DMXControl/MVRSharp/branch/main/graph/badge.svg)](https://codecov.io/gh/DMXControl/MVRSharp)
+
 Read, write, create, validate and share [MVR](https://gdtf.eu/mvr/prologue/introduction/) scenes in .NET.
 
 MVR (My Virtual Rig, DIN SPEC 15801) exchanges whole scenes between planning tools, lighting consoles and
