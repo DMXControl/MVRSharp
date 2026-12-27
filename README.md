@@ -1,6 +1,6 @@
 # MVRSharp
 
-[![Coverage](https://codecov.io/gh/DMXControl/MVRSharp/branch/main/graph/badge.svg)](https://codecov.io/gh/DMXControl/MVRSharp)
+[![Coverage](https://raw.githubusercontent.com/DMXControl/MVRSharp/badges/coverage.svg)](https://github.com/DMXControl/MVRSharp/actions/workflows/ci.yml?query=branch%3Amain)
 
 Read, write, create, validate and share [MVR](https://gdtf.eu/mvr/prologue/introduction/) scenes in .NET.
 
