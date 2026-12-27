@@ -36,12 +36,13 @@ jobs:
         run: dotnet build -c Release --no-restore
 
       - name: Test
-        run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml --results-directory "$GITHUB_WORKSPACE/TestResults"
+        run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml --report-xunit-trx --report-xunit-trx-filename tests.trx --results-directory "$GITHUB_WORKSPACE/TestResults"
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
-          name: coverage
-          path: TestResults/coverage.cobertura.xml
+          name: test-results
+          path: TestResults/
 
       - name: Pack
         run: |
@@ -53,8 +54,8 @@ jobs:
           name: packages
           path: artifacts/
 
-  coverage-badge:
-    # Keeps the badge of the README in the branch "badges", which only ever holds this one commit
+  badges:
+    # Keeps the badges of the README and the coverage page in the branch "badges", which only ever holds this one commit
     if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
@@ -64,18 +65,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: coverage
-          path: coverage-report
-      - name: Draw the badge
-        run: python3 .github/coverage_badge.py coverage-report coverage.svg MVRSharp MVRSharp.Xchange | tee -a "$GITHUB_STEP_SUMMARY"
+          name: test-results
+          path: results
+      - name: Draw the badges
+        run: python3 .github/ci_report.py results report MVRSharp MVRSharp.Xchange | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
-      - name: Publish the badge
+      - name: Publish the badges
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan badges
-          git add -f coverage.svg
-          git commit -m "Coverage of $GITHUB_SHA"
+          mv report/* .
+          git add -f tests.svg coverage.svg coverage.md
+          git commit -m "Results of $GITHUB_SHA"
           git push --force origin badges
 
   publish:
