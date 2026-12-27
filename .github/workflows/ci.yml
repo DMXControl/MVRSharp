@@ -28,11 +28,12 @@ jobs:
       - name: Restore
         run: dotnet restore
 
-      - name: Build
-        run: dotnet build -c Release --no-restore
-
+      # Before the build, which copies the files next to the tests
       - name: Fetch test data
         run: bash scripts/fetch-testdata.sh
+
+      - name: Build
+        run: dotnet build -c Release --no-restore
 
       - name: Test
         run: dotnet test -c Release --no-build --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml --results-directory "$GITHUB_WORKSPACE/TestResults"
